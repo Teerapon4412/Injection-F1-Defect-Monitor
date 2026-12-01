@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script><script src="/app.js" defer></script>
+  <style>
+    :root{--primary:#ef6c00;--dark:#38291f;--bg:#f5f3f1;--danger:#c62828;--ok:#07883f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#352f2b;font-family:Arial,"Noto Sans Thai",sans-serif}header{padding:22px 18px 30px;color:#fff;background:linear-gradient(135deg,#d85600,#ff8f00)}header h1{margin:0 0 6px;font-size:22px}header p{margin:0;opacity:.92;font-size:14px}main{width:min(760px,100%);margin:-16px auto 0;padding:0 12px 32px}.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 5px 18px #38291f1a}.profile{display:flex;gap:12px;align-items:center;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #eee7e2}.profile img{width:44px;height:44px;border-radius:50%;background:#eee;object-fit:cover}.profile small{display:block;color:#786e68}.profile strong{color:var(--dark)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}.hidden{display:none!important}.section{grid-column:1/-1;margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff3e0;color:#a94a00;font-weight:700}.loss-panel,.defect-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:14px;border-radius:12px}.loss-panel{background:#eaf4ff;border:1px solid #b9d9f7}.defect-panel{background:#fff4ed;border:1px solid #efb184}.loss-panel input[readonly]{background:#f4f8fb;font-weight:700;color:#1565c0}.defect-panel input[readonly]{background:#fffaf7;font-weight:700;color:#c75400}.panel-full{grid-column:1/-1}label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}.req{color:var(--danger)}input,select,textarea{width:100%;border:1px solid #d2c9c3;border-radius:10px;padding:12px;font:inherit;background:#fff;color:#352f2b}textarea{min-height:96px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #ff8f0033;border-color:var(--primary)}.autocomplete{position:relative}.suggestions{display:none;position:absolute;z-index:20;top:100%;left:0;right:0;max-height:245px;overflow:auto;margin-top:4px;background:#fff;border:1px solid #d2c9c3;border-radius:10px;box-shadow:0 8px 20px #38291f26}.suggestions.show{display:block}.suggestion{padding:11px 12px;border-bottom:1px solid #f1ece9;font-weight:600}.suggestion:active{background:#fff3e0;color:#a94a00}.hint{color:#786e68;font-size:12px;margin:6px 0 0}.hint.match{color:#07883f;font-weight:700}.hint.warning{color:#c62828;font-weight:700}.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.photo-box{padding:10px;border:1px dashed #e0a26f;border-radius:10px;background:#fffaf5}.photo-box label{font-size:13px}.photo-box input{padding:7px;font-size:12px}button{width:100%;border:0;border-radius:12px;padding:14px;margin-top:18px;color:#fff;background:var(--primary);font-size:17px;font-weight:700}button:disabled{background:#c9a88d}.status{display:none;margin-top:14px;padding:12px;border-radius:10px;white-space:pre-line}.status.show{display:block}.status.error{background:#fdecea;color:#9c1c14}.status.success{background:#e7f7ed;color:#087a37}.spinner{display:inline-block;width:16px;height:16px;margin-right:8px;border:2px solid #fff8;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:600px){.grid,.loss-panel,.defect-panel{grid-template-columns:1fr}.full,.section,.loss-panel,.defect-panel,.panel-full{grid-column:auto}.photo-grid{grid-template-columns:1fr}}
+  
+/* ===== SINGLE PAGE HOME ===== */
+#homePage{min-height:100vh;background:#f6f4f2}
+.home-head{background:linear-gradient(135deg,#b52f00,#e95308);color:#fff;padding:20px 18px 22px;box-shadow:0 4px 14px #0002}
+.home-head-inner{max-width:680px;margin:auto;display:flex;align-items:center;gap:12px}
+.home-logo{width:46px;height:46px;border-radius:14px;background:#fff2;display:grid;place-items:center;font-size:25px}
+.home-title{font-size:22px;font-weight:800}.home-sub{font-size:12px;opacity:.9;margin-top:4px}
+.home-main{max-width:680px;margin:auto;padding:18px 14px 40px}
+.home-welcome{background:#fff;border:1px solid #eadfd8;border-radius:18px;padding:17px;box-shadow:0 5px 18px #4a2a1810;margin-bottom:18px}
+.home-welcome b{font-size:18px}.home-welcome p{margin:6px 0 0;color:#756b65;font-size:13px}
+.home-section-title{text-align:center;margin:24px 0 16px}.home-section-title h2{font-size:21px;margin:0}.home-section-title p{font-size:13px;color:#756b65;margin:6px 0 0}
+.home-menu{display:grid;gap:13px}
+.home-card{width:100%;margin:0;display:flex;align-items:center;gap:15px;padding:18px 16px;border-radius:18px;border:1px solid #eadfd8;box-shadow:0 5px 18px #4a2a1810;text-decoration:none;color:#27211e;min-height:105px;text-align:left;font:inherit}
+.home-card:active{transform:scale(.99)}
+.hc-report{background:linear-gradient(90deg,#fff8f3,#fff)}
+.hc-defect{background:linear-gradient(90deg,#f3f8ff,#fff)}
+.hc-loss{background:linear-gradient(90deg,#f4fff6,#fff)}
+.hc-dash{background:linear-gradient(90deg,#fbf5ff,#fff)}
+.home-icon{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:29px;color:#fff;flex:0 0 auto}
+.hi-report{background:linear-gradient(145deg,#ff7a21,#d83b00)}
+.hi-defect{background:linear-gradient(145deg,#4a96ff,#164bb9)}
+.hi-loss{background:linear-gradient(145deg,#51c86a,#168a38)}
+.hi-dash{background:linear-gradient(145deg,#c56cff,#7b31c4)}
+.home-text{display:block;flex:1}.home-text b{display:block;font-size:17px}.home-text small{display:block;margin-top:6px;color:#756b65;font-size:13px;line-height:1.45}
+.home-text em{display:inline-block;margin-top:7px;padding:4px 8px;border-radius:12px;background:#eee;color:#777;font-size:10px;font-style:normal;font-weight:700}
+.home-arrow{font-size:28px;color:#b5aaa3}
+.home-note{margin-top:18px;background:#eef7ff;border:1px solid #d7e8f6;border-radius:15px;padding:13px;color:#53636f;font-size:12px;line-height:1.55}
+
+</style>
+</head>
+<body>
+
+  <section id="homePage">
+    <div class="home-head">
+      <div class="home-head-inner">
+        <div class="home-logo">🏭</div>
+        <div><div class="home-title">INJECTION F1 MONITOR</div><div class="home-sub">LINE LIFF Application</div></div>
+      </div>
+    </div>
+    <div class="home-main">
+      <div class="home-welcome"><b>เมนูการใช้งาน</b><p>เลือกบันทึกรายงาน หรือเปิดดูข้อมูล Defect จากระบบใหม่</p></div>
+      <div class="home-section-title"><h2>เลือกเมนู</h2><p>ระบบรายงานและติดตามปัญหา Injection F1</p></div>
+
+      <div class="home-menu">
+        <button class="home-card hc-report" type="button" onclick="showReport()">
+          <span class="home-icon hi-report">📝</span>
+          <span class="home-text"><b>รายงาน</b><small>บันทึก Defect, Loss time และ Condition ลงในระบบใหม่</small></span>
+          <span class="home-arrow">›</span>
+        </button>
+
+        <a class="home-card hc-defect" href="/view.html?type=Defect">
+          <span class="home-icon hi-defect">📊</span>
+          <span class="home-text"><b>View Defect</b><small>ดู Defect แยกตาม Number Mold พร้อมประวัติการแก้ไข</small></span>
+          <span class="home-arrow">›</span>
+        </a>
+
+        <a class="home-card hc-loss" href="/view.html?type=Loss%20time">
+          <span class="home-icon hi-loss">⏱</span>
+          <span class="home-text"><b>View Loss Time</b><small>ดู Loss time แยกตามสาเหตุ เครื่องจักร และสถานะ</small></span>
+          <span class="home-arrow">›</span>
+        </a>
+
+        <a class="home-card hc-dash" href="/dashboard.html">
+          <span class="home-icon hi-dash">◔</span>
+          <span class="home-text"><b>Dashboard</b><small>สรุปภาพรวม Defect, NG, Loss time และปัญหาที่ต้องติดตาม</small></span>
+          <span class="home-arrow">›</span>
+        </a>
+      </div>
+
+      <div class="home-note">Defect Monitor ใหม่ · แยกฐานข้อมูลและการตั้งค่าจาก First/Last Piece</div>
+    </div>
+  </section>
+
+  <header id="reportHeader" style="display:none"><h1>Defect, Loss Time & Condition</h1><p>แบบฟอร์มบันทึกเหตุการณ์ Injection F1</p></header>
+  <main id="reportPage" style="display:none"><div style="margin-bottom:10px"><button type="button" onclick="showHome()" style="width:auto;margin:0;border:0;background:transparent;color:#a94a00;font-weight:700;font-size:13px;padding:6px 0">← กลับหน้าเมนู</button></div><section class="card">
+    <div class="profile"><img id="profilePicture" alt="LINE profile"><div><small>ผู้บันทึกผ่าน LINE</small><strong id="lineName">กำลังตรวจสอบบัญชี...</strong></div></div>
+    <form id="defectForm"><div class="grid">
+      <div><label>ชื่อผู้บันทึก <span class="req">*</span></label><input id="reporterName" required readonly></div>
+      <div><label>วัน–เวลาที่พบปัญหา <span class="req">*</span></label><input id="foundAt" type="datetime-local" required></div>
+      <div><label>Machine No. <span class="req">*</span></label><select id="machineNo" required><option value="">— เลือกเครื่อง —</option><option>MC7</option><option>MC10</option><option>MC11</option><option>MC12</option><option>MC13</option><option>MC15</option><option>MC16</option><option>MC18</option><option>MC19</option><option>อื่น ๆ</option></select></div>
+      <div class="autocomplete"><label>Number Mold <span class="req">*</span></label><input id="moldNumber" autocomplete="off" placeholder="ค้นหา Number Mold หรือชื่อชิ้นงาน" required><div id="moldSuggestions" class="suggestions"></div><p id="moldName" class="hint">กรอก Number Mold เพื่อค้นหาชื่อชิ้นงาน</p></div>
+      <div class="full"><label>ประเภทบันทึก <span class="req">*</span></label><select id="recordType" required><option value="">— เลือกประเภท —</option><option>Defect</option><option>Loss time</option><option>Condition</option></select></div>
+      <div id="lossPanel" class="loss-panel hidden">
+        <div><label>ประเภท Loss Time <span class="req">*</span></label><select id="lossCategory"><option value="">— เลือกประเภท —</option><option>Robot</option><option>Machine</option><option>เครน</option><option>Mold</option><option>เปลี่ยนสี Material</option><option>เปลี่ยน insert</option><option>ล้างเม็ด</option><option>รอ Co-prevention</option><option>อื่นๆ</option></select></div>
+        <div id="lossCategoryOtherWrap" class="hidden"><label>ระบุประเภทอื่นๆ <span class="req">*</span></label><input id="lossCategoryOther" placeholder="ระบุประเภท Loss Time"></div>
+        <div><label>ชื่อ Loss time <span class="req">*</span></label><input id="lossName" placeholder="เช่น Machine Alarm, Mold Problem"></div>
+        <div><label>สถานะ <span class="req">*</span></label><select id="lossStatus"><option value="">— เลือกสถานะ —</option><option>กำลังแก้ไข</option><option>แก้ไขสำเร็จ</option><option>ติดตามต่อ</option></select></div>
+        <div><label>เวลาเริ่ม Loss <span class="req">*</span></label><input id="lossStartAt" type="datetime-local"></div>
+        <div><label>เวลาสิ้นสุด Loss <span class="req">*</span></label><input id="lossEndAt" type="datetime-local"></div>
+        <div><label>Loss รวม (นาที)</label><input id="lossMinutes" value="0" readonly></div>
+        <div class="panel-full"><label>รายละเอียดสาเหตุ <span class="req">*</span></label><textarea id="lossCause" placeholder="ระบุสาเหตุที่ทำให้เกิด Loss time"></textarea></div>
+        <div class="panel-full"><label>รายละเอียดการแก้ไข <span class="req">*</span></label><textarea id="lossCorrectiveAction" placeholder="ระบุวิธีการแก้ไขหรือการดำเนินการ"></textarea></div>
+      </div>
+      <div id="defectPanel" class="defect-panel hidden">
+        <div><label>ชื่อ Defect <span class="req">*</span></label><input id="defectName" placeholder="เช่น Short Shot, Sink Mark"></div>
+        <div><label>จำนวน NG (ชิ้น) <span class="req">*</span></label><input id="ngQuantity" type="number" inputmode="numeric" min="1" step="1" placeholder="0"></div>
+        <div><label>สถานะ <span class="req">*</span></label><select id="defectStatus"><option value="">— เลือกสถานะ —</option><option>กำลังแก้ไข</option><option>แก้ไขสำเร็จ</option><option>ติดตามต่อ</option></select></div>
+        <div><label>เวลาเริ่มพบ Defect <span class="req">*</span></label><input id="defectStartAt" type="datetime-local"></div>
+        <div><label>เวลาสิ้นสุดการแก้ไข <span class="req">*</span></label><input id="defectEndAt" type="datetime-local"></div>
+        <div><label>ระยะเวลารวม (นาที)</label><input id="defectMinutes" value="0" readonly></div>
+        <div class="panel-full"><label>รายละเอียดการปรับแก้ <span class="req">*</span></label><textarea id="correctiveAction" placeholder="ระบุวิธีการปรับแก้ Condition หรือการดำเนินการ"></textarea></div>
+      </div>
+      <div id="photoSection" class="section">รูป Condition ที่ปรับ (แนบได้สูงสุด 5 รูป — ไม่บังคับ)</div>
+      <div class="full photo-grid">
+        <div class="photo-box"><label>รูปที่ 1</label><input id="image1" type="file" accept="image/jpeg,image/png,image/webp"></div>
+        <div class="photo-box"><label>รูปที่ 2</label><input id="image2" type="file" accept="image/jpeg,image/png,image/webp"></div>
+        <div class="photo-box"><label>รูปที่ 3</label><input id="image3" type="file" accept="image/jpeg,image/png,image/webp"></div>
+        <div class="photo-box"><label>รูปที่ 4</label><input id="image4" type="file" accept="image/jpeg,image/png,image/webp"></div>
+        <div class="photo-box"><label>รูปที่ 5</label><input id="image5" type="file" accept="image/jpeg,image/png,image/webp"></div>
+      </div>
+    </div><button id="submitButton" type="submit" disabled>บันทึกข้อมูล</button><div id="status" class="status" role="alert"></div></form>
+  </section></main>
+  </body>
+</html>
